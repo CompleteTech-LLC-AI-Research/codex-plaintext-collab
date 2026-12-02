@@ -1,0 +1,71 @@
+{
+ "outputs": {
+  "README.md": {
+   "bytes": 10928,
+   "fingerprint": "2fb9ba0e97f2976b0378bdae54dd2973120e2254a4bb0f779afdefac615bcd2e",
+   "repository_id": 1368813565,
+   "sha256": "426e0626c8242a1bd738ea955ac4bf15196f68b144cd47d5a748006dcfcb0e5a",
+   "staged_description": {
+    "live_description_sha256": "07b5d8d9a5b7d265c69a6ea664f383680fc5eb65f1bc543f0c9b7588682fb319",
+    "sha256": "ed80a87c28804171c12f6d709174aed81720d2778c33ed3b208195ebd2844630",
+    "text": "Patch for OpenAI Codex CLI that disables encryption of inter-agent (subagent) messages, with build and update-safe install tooling."
+   },
+   "tagline_sha256": "84be7cc7bfb07211f99959d3d0444bef84cc1c7d6ba7b4aaab421d8253f0ec4b"
+  },
+  "banner.png": {
+   "bytes": 49833,
+   "chips": [
+    {
+     "box": [
+      520,
+      241.5,
+      76.0,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Shell"
+    },
+    {
+     "box": [
+      608.0,
+      241.5,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "dbd7d82caca871e180d887d8959f5825b7dbe7fb56e906e1cb030794dc34ecfb",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1368813565,
+   "scale": 1,
+   "sha256": "e927a8d4489734408c28dddf10dee0bf04aaf8ac6c9bbff9751176cbf724bec7",
+   "staged_description": {
+    "live_description_sha256": "07b5d8d9a5b7d265c69a6ea664f383680fc5eb65f1bc543f0c9b7588682fb319",
+    "sha256": "ed80a87c28804171c12f6d709174aed81720d2778c33ed3b208195ebd2844630",
+    "text": "Patch for OpenAI Codex CLI that disables encryption of inter-agent (subagent) messages, with build and update-safe install tooling."
+   }
+  },
+  "card.svg": {
+   "bytes": 22043,
+   "fingerprint": "dbd7d82caca871e180d887d8959f5825b7dbe7fb56e906e1cb030794dc34ecfb",
+   "repository_id": 1368813565,
+   "sha256": "6063be8c9329c13cdd39414fc7b6e6e40ad7c47447c57d0530c953ee2f9b329c",
+   "staged_description": {
+    "live_description_sha256": "07b5d8d9a5b7d265c69a6ea664f383680fc5eb65f1bc543f0c9b7588682fb319",
+    "sha256": "ed80a87c28804171c12f6d709174aed81720d2778c33ed3b208195ebd2844630",
+    "text": "Patch for OpenAI Codex CLI that disables encryption of inter-agent (subagent) messages, with build and update-safe install tooling."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

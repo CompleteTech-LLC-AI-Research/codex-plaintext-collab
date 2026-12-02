@@ -1,6 +1,36 @@
-<p align="center"><img src="assets/banner.jpg" alt="An encrypted violet capsule cracked open, releasing amber plaintext message streams that flow between agent nodes across an observatory night sky." width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="codex-plaintext-collab by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech AI Research** · [All repositories](https://github.com/CompleteTech-LLC-AI-Research) · [Contributing](https://github.com/CompleteTech-LLC-AI-Research/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-LLC-AI-Research/.github/blob/main/SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # codex-plaintext-collab
+
+<!-- showcase:badges:start -->
+![Language Shell](https://img.shields.io/badge/language-Shell-1E3A8A)
+![Type Research](https://img.shields.io/badge/type-Research-005ADD)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=02bd020faa0badb8150d5f06cb683695de9ba96dc82fe999127ff06161ee9d6c -->
+**Patch for OpenAI Codex CLI that disables encryption of inter-agent (subagent) messages, with build and update-safe install tooling.**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
+
+## About
+
+<p align="center"><img src="assets/banner.jpg" alt="An encrypted violet capsule cracked open, releasing amber plaintext message streams that flow between agent nodes across an observatory night sky." width="100%"></p>
+
 
 A small patch (and build/update tooling) that stops **OpenAI Codex CLI** from
 encrypting inter-agent messages, so `spawn_agent`, `send_message`, and
@@ -14,7 +44,9 @@ encrypting inter-agent messages, so `spawn_agent`, `send_message`, and
 > encrypted with a server-side key and cannot be recovered locally. This only
 > makes **new** collaboration messages plaintext.
 
-## Background: why Codex messages are encrypted
+## Notes
+
+### Background: why Codex messages are encrypted
 
 For multi-agent v2, Codex declares the collaboration `message` parameter as an
 encrypted tool parameter in the Responses API tool schema:
@@ -38,7 +70,7 @@ Notes:
   encrypted, so their subagent messages are already plaintext.
 - Because the marker is added client-side, it can be removed client-side.
 
-## What the patch changes
+### What the patch changes
 
 1. Removes the three `.with_encrypted()` calls above, so Codex no longer asks the
    backend to encrypt the collaboration `message` parameter.
@@ -55,7 +87,7 @@ Notes:
 The result: `spawn_agent`/`send_message`/`followup_task` arguments and the
 recipient agent's `agent_message` contain readable text.
 
-## Requirements
+### Requirements
 
 - A Rust toolchain (`rustc`/`cargo`), `git`, and a C toolchain as needed by Codex
 - Network access to clone `github.com/openai/codex` and fetch crates
@@ -63,7 +95,7 @@ recipient agent's `agent_message` contain readable text.
   (`$CODEX_HOME/packages/standalone/...`), which is how the CLI installs its
   native binary
 
-## Build
+### Build
 
 ```bash
 # Build the patched binary for the upstream version you have installed.
@@ -84,7 +116,7 @@ Build notes:
 - The release binary is stripped after building to match upstream packaging
   (upstream ships unstripped release artifacts).
 
-## Install and survive updates
+### Install and survive updates
 
 Codex replaces its native binary when it updates, which would discard a
 one-off patch. The tooling below detects and repairs that automatically.
@@ -146,7 +178,7 @@ tests/run.sh
 
 Runs the tooling against a fake managed install and fake build cache.
 
-## Future Codex versions
+### Future Codex versions
 
 The tooling is built to keep working across upstream releases, with a
 fail-closed boundary around the one thing that can genuinely change.
@@ -184,7 +216,7 @@ In short: the install/update/verify/uninstall plumbing is dynamic; the code
 patch auto-adapts to drift but is expected to be re-validated (and occasionally
 tweaked) when upstream reworks multi-agent collaboration.
 
-## Limitations
+### Limitations
 
 - Existing `gAAAAA...` messages remain encrypted; the key is server-side.
 - The patch must be maintained across upstream releases: if OpenAI renames the
@@ -196,3 +228,21 @@ tweaked) when upstream reworks multi-agent collaboration.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
