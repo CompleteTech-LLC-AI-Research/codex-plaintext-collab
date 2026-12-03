@@ -146,6 +146,8 @@ tests/run.sh
 
 Runs the tooling against a fake managed install and fake build cache.
 
+Run `python3 tests/test_uninstall_restore.py` to exercise failed restorations and retries with inert files.
+
 ## Future Codex versions
 
 The tooling is built to keep working across upstream releases, with a
