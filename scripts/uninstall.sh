@@ -48,39 +48,52 @@ restore_release() {
   local bin="$release/bin/codex"
   local orig="$release/bin/codex.orig"
   local marker="$release/$PLAINTEXT_MARKER_NAME"
-  local changed=0
+  local tmp changed=0
 
   if [[ -f "$orig" ]]; then
     tmp="$release/bin/.codex.restore.$$"
-    install -m 0755 "$orig" "$tmp"
-    mv -f "$tmp" "$bin"
-    rm -f "$orig"
+    if ! install -m 0755 "$orig" "$tmp" || ! mv -f "$tmp" "$bin"; then
+      rm -f "$tmp" || true
+      printf 'error: unable to restore original binary at %s\n' "$bin" >&2
+      return 2
+    fi
+    rm -f "$orig" || return 2
     log "Restored original binary: $bin"
     changed=1
   fi
   if [[ -f "$marker" ]]; then
-    rm -f "$marker"
+    rm -f "$marker" || return 2
     changed=1
   fi
   [[ "$changed" -eq 1 ]]
 }
 
+restore_failed=0
 if [[ "$ALL_RELEASES" -eq 1 ]]; then
   releases_dir="$CODEX_HOME/packages/standalone/releases"
   if [[ -d "$releases_dir" ]]; then
     while IFS= read -r release; do
-      restore_release "$release" || true
+      status=0
+      restore_release "$release" || status=$?
+      if [[ "$status" -gt 1 ]]; then restore_failed=1; fi
     done < <(find "$releases_dir" -mindepth 1 -maxdepth 1 -type d | sort -V)
   else
     log "No releases directory at $releases_dir"
   fi
 else
   if plaintext_resolve_release "$CODEX_HOME"; then
-    restore_release "$PLAINTEXT_RELEASE_DIR" || log "Nothing to restore for Codex $PLAINTEXT_VERSION."
+    status=0
+    restore_release "$PLAINTEXT_RELEASE_DIR" || status=$?
+    case "$status" in
+      1) log "Nothing to restore for Codex $PLAINTEXT_VERSION." ;;
+      2) restore_failed=1 ;;
+    esac
   else
     log "No managed Codex install found under $CODEX_HOME/packages/standalone."
   fi
 fi
+
+if [[ "$restore_failed" -ne 0 ]]; then exit 1; fi
 
 "$SCRIPT_DIR/remove-hook.sh" --codex-home "$CODEX_HOME" --quiet
 
